@@ -1,7 +1,7 @@
 # Simple LaTeX makefile. 
 # Use 'make DIRS=whatever' to build directory in $DIRS or $OTHER.
 
-DIRS ?= doc/apcs doc/bhs doc/dlcs doc/gre doc/math doc/random \
+DIRS ?= doc/apcs doc/bhs doc/dlcs doc/gre doc/math doc/mit doc/random \
 	doc/white-papers templates
 OTHER ?= apcs apcsp correspondence cv ga harvard-dce ia ig \
 	jobs mit pc1 psb princeton robotics stanford-logic uml wps MassBay
