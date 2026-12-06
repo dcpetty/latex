@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Packages
+\makeatletter\@namedef{ver@tabularray.sty}{}\makeatother
+\input ../../input/input-packages.tex
+\usepackage{tabularray-2021}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Document data
+\input ../../input/input-data.tex
+
+\def\dochomework{}
+\def\hw{6.S952} % Change document homework header
+\def\docdate{2026/12/02} % Change document date
+\def\docemail{dcp@mit.edu} % Change document date
+\def\docphone{+1.772.444.2710} % Change phone number
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Macros
+\input ../../input/input-macros.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Headers & footers
+\input ../../input/input-header-footer.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Document style
+\input ../../input/input-style.tex
+\lstset{
+  literate=
+    {λ}{{$\lambda$}}1
+    {Ψ}{{$\Psi$}}1
+    {ψ}{{$\psi$}}1
+    {α}{{$\alpha$}}1
+    {β}{{$\beta$}}1
+    {’}{{'}}1
+    {‘}{{`}}1
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Table of contents / index / bibliography
+\def\bibphys{}
+\input ../../input/input-toc-idx-bib.tex
+%\AtEveryBibitem{\clearfield{note}}% to suppress the note field in the bibliography
+\addbibresource{../../bib/dcpbib.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Points and solutions
+\input ../../input/exam-points-solutions.tex
+%\printanswers% to print solutions
+
+\begin{document}
+\setlength{\baselineskip}{1.2\baselineskip}%
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+
+\begin{multicols*}{2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begingroup\small
+\begin{spacing}{1.15}
+\begin{verbatim}
+                    6.S952
+         The Lessons of Quantum Mechanics
+                   Fall 2026
+
+               Gerald Jay Sussman
+
+What is Quantum Mechanics trying to teach us?
+There are no generally agreed upon interpretations
+of Quantum Mechanics, and Quantum Mechanics is
+incompatible with our best theory of gravity:
+General Relativity.  This is a big problem in the
+foundations of physics.
+
+The math underlying Quantum Mechanics is
+relatively easy: it is linear, unlike Classical
+Mechanics or General Relativity, but the phenomena
+are hard to understand.  The purpose of this
+seminar is to learn about and to discuss a variety
+of ideas about these problems.
+
+Some example topics:
+
+Are there "things"?
+    Perhaps not?  If not, what is?
+
+The "strange" behavior of "things"
+
+Discreteness and Distinctness, and Real Numbers
+
+Field theory
+    the "Cosmological Constant Problem"
+
+Leader: Gerald Jay Sussman,
+    Panasonic Professor
+        of Electrical Engineering
+
+Format:
+    One 3-hour meeting each week
+    (Wednesdays 7-10 PM) in 36-144
+
+Besides the instructor there will often be other
+professional theoreticians in attendance.
+
+Credit (G) for registered students: 6 hours (3 0 3)
+Prerequisites: Experience with Quantum Mechanics
+Permission of Instructor (gjs@mit.edu) Required
+
+FOR PEOPLE WHO ARE CONFUSED BY QUANTUM MECHANICS!
+\end{verbatim}
+\end{spacing}
+\endgroup
+
+\newcolumn
+
+The structure of this weekly course is (a) presentation(s) in a three-hour in-person class --- with general discussion about the presentation(s) and discussions of the previous week's reading, (b) readings for the next week, and (c) written reflections on the week's readings.
+
+The participants consist of Professor Gerald Jay Sussman (\href{https://www.csail.mit.edu/person/gerald-sussman}{GJS}), three physicists --- Peter Hagelstein (\href{https://www.rle.mit.edu/people/peter-l-hagelstein/}{PLH}), Norm Margolus (\href{https://people.csail.mit.edu/nhm/}{NHM}), and Jack \href{https://eaps.mit.edu/people/faculty/jack-wisdom/}{Wisdom} --- three graduate students, and me.
+
+It is clear that the \textit{'Experience with Quantum Mechanics'} prerequisite is real and I may have to fill in gaps with \href{https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/}{\textit{6.728}} on \href{https://ocw.mit.edu/}{OCW} or \href{https://bohr.physics.berkeley.edu/classes/221/2122/221.html}{\textit{Physics 221AB}} from \href{https://physics.berkeley.edu/academics/courses}{UCB}.
+
+One of the most interesting aspects of the in-class discussions are references to additional historical readings that the well-read physicists are all familiar with. I have kept track of them and created a \textsc{Bib}\LaTeX\ bibliography for this document in the first section of \href{https://raw.githubusercontent.com/dcpetty/latex/refs/heads/main/bib/dcpbib.bib}{https://dcpetty.dev/latex/bib/dcpbib.bib}.
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/09/09 --- Quantum Mechanics --- Jenann Ismael --- \href{https://plato.stanford.edu/}{SEP}}
+Read the following \autocite{paper:sep-qm} and make a short (1-page)
+summary of what you got out of it that you can present in the
+next session (Wednesday, 16 Sept. 2026). Your summary should
+include the key points made by the author and your reaction to
+those points.
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+\begin{itemize}
+
+\item An enticing question in the first paragraph asks whether measurement apparatuses of the microscopic world `...could themselves be built out of the microscopic parts of the sort the theory describes.'
+\item I assume that the definitions of `types' and `state' are important, but the `types' definition isn't really used in the article.
+\item In the definition of \textit{physical quantity} it is useful to remember the Einstein quote that predicting a physical quality with certainty is what corresponds to reality.
+
+\end{itemize}
+
+\textbf{Mathematics}
+
+\begin{itemize}
+
+\item My experience with linear algebra is in the past. I remember a few things: definitions, linearity, operations, and bases.
+\item I have never seen Dirac notation, so it was confusing. I am not yet used to it.
+\item A \textit{Hermitean operator} on a vector space is defined in terms of an orthonormal basisand real eigenvalues, but why?
+\item A \textit{Hilbert space} has a defined inner product, but why completeness is required?
+\item I am still grappling with how the tensor product ($\otimes$) expands the resulting Hilbert spaces.
+\item Theses all lead mathematically to the four basic principles of Quantum Mechanics.
+
+\end{itemize}
+
+\textbf{Contradictions}
+
+\begin{itemize}
+
+\item A paradox (section 2.1): facts about composite systems ($H_A \otimes H_B$) `...don't supervene on facts about their parts.' The whole is importantly different than the parts.
+\item A paradox (section 3): Of the four basic principles of Quantum Mechanics, \textit{Contexts of type I} are deterministic, unitary, and linear; \textit{Contexts of type II} or `measurement contexts' are subject to the \textit{Collapse Postulate} and probabilisticaly determined by \textit{Born's Rule}.
+\item Which contexts are which? Are there contexts of type II?
+
+\end{itemize}
+
+\begin{quotebox}
+This problem is not an issue with Hilbert spaces, but of the dynamics – the
+rules that describe the trajectories that systems follow through the space. ...It not only presents difficulties to someone trying
+to provide an \textit{interpretation} of the theory, but also seems to point to a logical inconsistency in the theory's
+foundations.
+\end{quotebox}
+
+\textbf{Conclusions}
+
+This article leads me to many questions. I am not (yet) sure what to make of all this.
+
+\begin{quotebox}{2026/09/09 --- Notes}\end{quotebox}
+
+\begin{itemize}
+ \item Book mentioned in class: \autocite{book:quantum-mechanics-and-experience}\footnote{No readily available version for download.}
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/09/16 --- Quantum Algorithms Revisited --- Cleve \textit{et al.} --- \href{https://royalsocietypublishing.org/rspa/}{PRS: A}}
+Reading Assignment: \autocite{paper:cleve_1998}.
+
+Please read and tell us what you get out of it next time.
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+YYYY
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/09/23 --- Teaching Feynman's sum-over-paths quantum theory --- Taylor, \textit{et al.} --- \href{https://pubs.aip.org/aip/cip/}{Computers in Physics}}
+\textit{Are we having fun yet?}
+
+\begin{itemize}
+ \item Reading for next week: \autocite{paper:taylor_1998}
+ \item More technical: \autocite{paper:cariglia_2015}
+ \item Too long for 3 hours of reading, but beautiful and easy to read: \autocite{book:qed}\footnote{No readily available version for download.}
+\end{itemize}
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/09/23 --- Notes}
+Deutsch-Jozsa Circuit Analysis
+\end{quotebox}
+
+The code for \textit{Deutsch-Jozsa Circuit Analysis} was presented and discussed in detail.
+
+\medskip
+\textbf{\large\bfseries\ttfamily dj2.rkt}
+\lstinputlisting[language=Lisp]{"./src/dj2.rkt"}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/09/30 --- How real are real numbers? --- Chaitin --- \href{https://research.ibm.com/}{IBM Research}}
+
+Readings for next time:
+
+\begin{itemize}
+ \item The Wikipedia article on Quantum Nonlocality is OK, but long and hairy. Read only the EPR History section: \titlecite{wiki:quantum-nonlocality}.
+ \item \textit{How real are real numbers?}: \autocite{paper:chaitin_2004}.
+\end{itemize}
+
+\textbf{Rabbit holes}: We have been exploring the rabbit hole of quantum computation, which is very interesting. But I want to get us back into thinking about what is going on from a more "physical" point of view. 
+
+I attach a nice paper by \autocite{paper:bell_1992} about his feelings about things. It is not difficult and it is a fun read. 
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/09/30 --- Notes}
+Bell (EPR) States and Quantum Teleportation
+\end{quotebox}
+
+The code for \textit{Bell (EPR) States and Quantum Teleportation} was presented and discussed in detail.
+
+\medskip
+\textbf{\large\bfseries\ttfamily bell.rkt}
+\lstinputlisting[language=Lisp]{"./src/bell.rkt"}
+
+\begin{itemize}
+ \item Class presentation refers to: \autocite{paper:einstein_1935}
+ \item Paper mentioned in class: \autocite{paper:bennett_1993}
+ \item Paper mentioned in class: \autocite{paper:kwiat_1996}
+ \item Appendix on a \textit{diagrammatic notation} for abstract tensor systems (ATS) mentioned in class: \autocite{book:spinors-and-space-time-1}\footnote{No readily available version for download.} --- apparently the same as \autocite{paper:penrose_1971}
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/10/07 --- Six Possible Worlds of Quantum Mechanics --- Bell --- \href{https://link.springer.com/journal/10701}{Foundations of Physics}}
+
+Readings:
+
+\begin{itemize}
+ \item \textit{Six Possible Worlds of Quantum Mechanics} \autocite{paper:bell_1992}
+ \item \textit{The Theory of the Universal Wave Function --- Chapter 1 (Introduction)} \autocite{paper:everett_1973}
+ \item \textit{Decoherence and the Transition from Quantum to
+Classical --- Revisited} \autocite{paper:zurek_2002} --- This is too long to read in 3 hours.
+\end{itemize}
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/10/07 --- Notes}
+\end{quotebox}
+
+\begin{itemize}
+ \item Class presentation refers to: \autocite{paper:deutsch_1985}
+ \item Class presentation refers to: \autocite{paper:foster_1988}
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/10/14 --- {S}chr{\"o}dinger and {H}eisenberg Picture(s) --- \href{https://phys.libretexts.org/}{LibreTexts} \& \href{https://www.mapleprimes.com/}{MaplePrimes}}
+
+Readings:
+
+\begin{itemize}
+ \item \textit{3: {S}chr{\"o}dinger and {H}eisenberg Pictures} \autocite{web:kok-schrodinger-heisenberg-pictures}
+ \item \textit{Quantum Mechanics: {S}chr{\"o}dinger vs {H}eisenberg Picture} \autocite{web:szriftgiser-schrodinger-vs-heisenberg-picture}
+\end{itemize}
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/10/14 --- Notes}
+\end{quotebox}
+
+There was a class presentation by \href{https://people.csail.mit.edu/nhm/}{NHM}.
+
+\begin{itemize}
+ \item Class presentation refers to: \autocite{paper:margolus_2025}
+ \item Book mentioned in class: \autocite{book:variational-principles-of-mechanics}
+ \item Book mentioned in class: \autocite{book:calculus-on-manifolds} ``...a coordinate-free functional style [using] \(D_{j}\) operators to denote partial derivatives with respect to specific input slots of component functions.''
+ \item Paper mentioned in class: \autocite{paper:mccarthy_1979} --- G{\"o}del numbers from Lisp (a \href{https://www.saildart.org/PUB.TES[S,DOC]}{PUB}-formatted document available as \href{https://dcpetty.dev/obsidian/education/mccarthy1979/}{markdown})
+
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/10/21 --- Quantum Mechanics as a Classical Theory --- Andr{\'e} Heslot --- \href{https://journals.aps.org/pra/}{PR: A}}
+
+Readings:
+
+\begin{itemize}
+ \item \textit{Quantum Mechanics as a Classical Theory} \autocite{paper:heslot_1985}
+ \item Developed further, but a long read: \textit{Geometrical Formulation of Quantum Mechanics} \autocite{paper:ashtekar_1999}
+\end{itemize}
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/10/21 --- Notes}
+\end{quotebox}
+
+There was a class presentation by \href{https://www.rle.mit.edu/people/peter-l-hagelstein/}{PLH}.
+
+\begin{itemize}
+ \item Class presentation refers to: \autocite{paper:hertz_1887}
+ \item Class presentation refers to: \autocite{paper:planck_1900}\footnote{No readily available version for download.}
+ \item Class presentation refers to: \autocite{paper:einstein_1905}
+ \item Class presentation refers to: \autocite{paper:taylor_1909}
+ \item Class presentation refers to: \autocite{paper:compton_1923}
+ \item Class presentation refers to: \autocite{paper:debroglie_1924}
+%
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/10/28 --- Supersymmetric Quantum Mechanics --- \href{https://wikipedia.org/}{Wikipedia}}
+
+Readings:
+
+\begin{itemize}
+ \item The Wikipedia article on Supersymmetric Quantum Mechanics has some good stuff: \titlecite{wiki:supersymmetric-quantum-mechanics}
+\end{itemize}
+
+The introductory section is readable, and it paints the background.
+
+The section \textit{Example: the harmonic oscillator} works out the
+SUSY factorization of the Harmonic Oscillator in detail. This is
+well worth studying.
+
+The next section \textit{SUSY QM superalgebra} introduces
+anticommutators and its example section is a bit hairy, with
+allusions to Quantum Field Theory.
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/10/28 --- Notes}
+\end{quotebox}
+
+There were two class presentations by \href{https://www.rle.mit.edu/people/peter-l-hagelstein/}{PLH} --- one was from \href{https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/}{6.728}: \textit{Applied Quantum and Statistical Physics}.
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/11/04 --- Dirac Equation --- \href{https://wikipedia.org/}{Wikipedia}}
+
+There are no specific assigned readings for this week.
+
+As background, I found \autocite{paper:littlejohn_2021} --- a pedagogical introduction to the \textit{Dirac Equation} from (\href{https://bohr.physics.berkeley.edu/classes/221/2122/221.html}{UCB Physics 221AB}).
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/11/04 --- Notes}
+\end{quotebox}
+
+There was a class presentations by \href{https://www.rle.mit.edu/people/peter-l-hagelstein/}{PLH} on the \href{https://en.wikipedia.org/wiki/Dirac_equation}{Dirac Equation} --- from \href{https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/}{6.728}: \textit{Applied Quantum and Statistical Physics}?
+
+\begin{itemize}
+ \item Class presentation refers to: \titlecite{wiki:klein-gordon-equation}
+ \item Concept mentioned in class: \titlecite{wiki:clifford-algebra}
+ \item Paper mentioned in class: \autocite{paper:hestenes_1997} --- specifically \textit{Spacetime Algebra}
+ \item Class presentation refers to: \titlecite{wiki:zitterbewegung}
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/11/18 --- \href{https://people.csail.mit.edu/nhm/finite-state-draft.pdf}{The maximum distinctness of physical systems} --- \href{https://people.csail.mit.edu/nhm/}{NHM}}
+
+\begin{quotebox}{\href{https://people.csail.mit.edu/nhm/}{NHM} wrote:}
+I plan to talk about the relationship between Fourier analysis and unitary evolution, and just how classical unitary wavefunction evolution is.  If you want to read something helpful, the introduction to my paper about maximum distinctness \autocite{paper:margolus_2026} is relevant.  The current draft has been updated since I sent out the link before, and may be easier to understand.
+\end{quotebox}
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/11/18 --- Notes}
+1+1 D Dirac Equation / Fourier-Space
+\end{quotebox}
+
+\href{https://www.csail.mit.edu/person/gerald-sussman}{GJS} mentioned there were discrepancies in the 2026/11/04 discussions about `wave equations with mass.' Working it out in code yields the following simulation (run from the command line with \code{racket dirac-1+1d-fourier.rkt M} --- where \code{M} is the mass).
+
+The code for \textit{1+1 D Dirac Equation exact Fourier-Space Time-Stepping} was presented and discussed in detail.
+
+\medskip
+\textbf{\large\bfseries\ttfamily dirac-1+1d-fourier.rkt}
+\lstinputlisting[language=Lisp]{"./src/dirac-1+1d-fourier.rkt"}
+
+\begin{itemize}
+ \item Class presentation refers to: \autocite{book:mathematical-foundations-of-quantum-mechanics}\footnote{No readily available version for download.}
+ \item Class presentation refers to: \autocite{paper:weyl_1929}
+ \item Class presentation refers to: \autocite{paper:nyquist_1928}
+ \item Class presentation refers to: \autocite{book:theorie-analytique-de-la-chaleur}\footnote{No readily available version for download.}
+ \item Class presentation refers to: \autocite{paper:fedak_2009}
+ \item Class presentation refers to: \autocite{paper:frisch_1986}
+ \item Class presentation refers to: \autocite{paper:coles_2017}
+ \item Class presentation refers to: \autocite{paper:poincare_1912}
+ \item Class presentation refers to: \autocite{paper:haggard_2013}
+\end{itemize}
+
+\newcolumn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\prob{2026/12/02 --- \href{https://plato.stanford.edu/entries/quantum-field-theory/}{Quantum Field Theory} --- Meinard Kuhlmann --- \href{https://plato.stanford.edu/}{SEP}}
+
+I have prepared some elementary material on Quantum Field Theory for discussion.
+
+\begin{quotebox}
+Background reading on \textit{Quantum Field Theory} from \href{https://plato.stanford.edu/}{SEP} at \autocite{paper:sep-qft}.
+\end{quotebox}
+
+\medskip
+\divider
+
+\textbf{\large Reflection}
+
+ZZZ
+
+\begin{quotebox}{2026/12/02 --- Notes}
+\end{quotebox}
+
+\begin{itemize}
+ \item Class discussion referred to \autocite{book:introduction-to-quantum-field-theory}
+ \item Class discussion referred to \autocite{book:quantum-field-theory-in-a-nutshell}
+ \item Class discussion referred to \autocite{paper:pauli_1927}
+ \item Class discussion referred to \titlecite{wiki:unruh-effect}
+ \item Class discussion referred to \titlecite{wiki:zero-point-energy}
+ \item Class discussion referred to \titlecite{wiki:delbruck-scattering}
+\end{itemize}
+
+During the discussion of zero-point motion, papers on direct measurement of vacuum fluctuations were shared and discussed.
+
+\begin{itemize}
+ \item Class discussion of \autocite{paper:benea-chelmus_2019}
+ \item Class discussion of \autocite{paper:riek_2015}
+ \item \href{https://www.rle.mit.edu/people/peter-l-hagelstein/}{PLH} wrote: `Attached is the paper that I had briefly mentioned where measurements are done involving the zero-point fluctuations of a GHz transmission line resonator.' \autocite{paper:basset_2010}
+
+\end{itemize}
+
+%For example:
+%\begin{align*}
+%y^{2} \times y^{3} = \left( y \times y \right) \times \left( y \times y \times y \right) &= y^{5} = y^{2 + 3} \\
+%\frac{y^{2}}{y^{3}} = \frac{\left( y \times y \right)}{\left( y \times y \times y \right)} = \frac{\bcancel{y} \times \bcancel{y}}{\bcancel{y} \times \bcancel{y} \times y} = \frac{1}{y} &= y^{-1} = y^{2 - 3} \\
+%\left( y^{2} \right)^{3} = \left( y \times y \right) \times \left( y \times y \right) \times \left( y \times y \right) &= y^{6} = y^{2 \times 3}
+%\end{align*}
+%These rules work even if the exponents are not integers. (However, fractional exponents are radicals.)
+
+%\hwnote{More \href{https://en.wikipedia.org/wiki/To_come_(publishing)}{TK}}
+
+\end{multicols*}
+
+\printbibliography
+
+
+
+\end{document}
