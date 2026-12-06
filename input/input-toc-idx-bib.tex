@@ -20,24 +20,21 @@
 %\addbibresource{../bib/dcpbib.bib}
 
 % Mostly for Wikipedia entries, \titlecite can be used to cite the shorttitle (or the title if it's missing) in lieu of the uniform 'Wikipedia contributors' author in \autocite. 
-% APA: (shorttitle, year). With \bibphys (numbered labels): shorttitle [N].
+% APA: (shorttitle, year). With \bibphys (numbered labels) there is no author to replace, so \titlecite is the same as \autocite: [N].
 \ifdefined\bibphys
-  \newcommand*{\titlecitewrap}[1]{#1}
+  \newcommand*{\titlecite}{\autocite}
 \else
-  \newcommand*{\titlecitewrap}[1]{\mkbibparens{#1}}
+  \DeclareCiteCommand{\titlecite}[\mkbibparens]
+    {\usebibmacro{prenote}}
+    {\usebibmacro{citeindex}%
+     \iffieldundef{shorttitle}
+       {\printtext{\thefield{title}}}
+       {\printtext{\thefield{shorttitle}}}%
+     \addcomma\space
+     \printtext[bibhyperref]{\thefield{year}}}
+    {\multicitedelim}
+    {\usebibmacro{postnote}}
 \fi
-\DeclareCiteCommand{\titlecite}[\titlecitewrap]
-  {\usebibmacro{prenote}}
-  {\usebibmacro{citeindex}%
-   \iffieldundef{shorttitle}
-     {\thefield{title}}
-     {\thefield{shorttitle}}%
-   \iffieldundef{labelnumber}
-     {\addcomma\space
-      \printtext[bibhyperref]{\thefield{year}}}
-     {\space\mkbibbrackets{\printtext[bibhyperref]{\printfield{labelnumber}}}}}
-  {\multicitedelim}
-  {\usebibmacro{postnote}}
 
 % phys only: print notes at the end of each entry, in brackets, and link the titles of books, misc entries, theses, etc.
 \ifdefined\bibphys
