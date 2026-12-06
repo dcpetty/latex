@@ -69,7 +69,7 @@ Nothing in the file needs `hyperref` or `csquotes`; `xurl` must load *after* `bi
 - **DOI plus free copy:** when a DOI exists, keep it *and* a `url` to a public copy with `urldate`. `biblatex-apa` prints only the DOI, so the free link is stored but hidden. Prefer free copies (arXiv, a university course page, an archive) over paywalled ones; never fabricate a DOI or a link.
 - A `note` may explain a paywall (`Original publisher's copy is paywalled at \url{...}`).
 - Books use `url = {https://isbn.nu/<isbn>}`, with an ISBN-10 or an ISBN-13 (an occasional book uses the publisher's page).
-- Wikipedia links are `https://en.wikipedia.org/w/index.php?title=X&oldid=N` permalinks; the `oldid` pins the exact revision. The title part is written in ASCII without percent-encoding (see the dash rule under `wiki:` entries).
+- Wikipedia links are `https://en.wikipedia.org/w/index.php?title=X&oldid=N` permalinks; the `oldid` pins the exact revision. The title part is plain ASCII: a dash becomes a hyphen, and an accented letter stays percent-encoded (see the two rules under `wiki:` entries).
 - The place of publication is `location`.
 
 ## Wikipedia and Wikibooks entries (`wiki:`)
@@ -91,6 +91,7 @@ Source of truth is Wikipedia's own "Cite this page" APA string, kept as the comm
 - `author` = `{Wikipedia contributors}`; `title` = `<topic> --- {Wikipedia}{,} The Free Encyclopedia`, where the topic is the article title **at that revision** (Nibble, not Nybble); `shorttitle` = the topic alone, i.e. the `title` without its ` --- ...` tail (it is what the `\titlecite` command prints).
 - `date` = the full revision date from the string's first parenthetical; `urldate` = the date of its "Retrieved" stamp; `url` = the https permalink from the string; no `month`, `day`, `lastchecked` or `year`.
 - **Dashes and percent-encoding.** The file is ASCII-only, so a pasted string that contains an en dash is stored with a plain hyphen, and a percent-encoded dash in its URL (`%E2%80%93`) becomes a plain hyphen as well. The comment and the entry's `url` then agree exactly (`...title=Klein-Gordon_equation&oldid=1382440703`); Wikipedia redirects the hyphenated title, and the `oldid` still pins the revision. The entry's `title` and `shorttitle` keep the real dash as `--`: `Klein--{G}ordon equation`.
+- **Accented letters.** Unlike a dash, an accented letter is not replaced in the URL: Wikipedia does not guarantee that an unaccented spelling redirects. The comment's URL and the entry's `url` keep the percent-encoded title exactly as Wikipedia gives it, and they agree. Elsewhere the file is ASCII: in the comment's topic text the accented letter is written as its plain base letter, and the entry's `title` and `shorttitle` use the LaTeX escape with the accent braced (see Titles).
 - **Wikibooks pages** use `{Wikibooks contributors}` and `{Wikibooks}{,} The Free Textbook Project`, and may have an MLA-style comment:
 
 ```bibtex
@@ -104,7 +105,7 @@ Source of truth is Wikipedia's own "Cite this page" APA string, kept as the comm
   urldate      = {2019-02-18},
 }
 ```
-- **Check:** every entry must agree with its own comment on date, `urldate`, URL and topic. When comparing the topic, a hyphen and an en dash (`--`) count as the same character and braces are ignored. The exceptions are a wiki entry that has no comment and Wikibooks entries (their comments are MLA-style).
+- **Check:** every entry must agree with its own comment on date, `urldate`, URL and topic. When comparing the topic, a hyphen and an en dash (`--`) count as the same character, an accented letter and its plain base letter count as the same, and braces and accent escapes are ignored. The exceptions are a wiki entry that has no comment and Wikibooks entries (their comments are MLA-style).
 - Side effect: every entry shares the author "Wikipedia contributors", so entries cited together get year letters (2019a, 2019b ...) and in-text citations change.
 - Verification is against the pasted comment strings, never against the live page.
 
@@ -114,7 +115,7 @@ Source of truth is Wikipedia's own "Cite this page" APA string, kept as the comm
 - Allowed in `note`: `\textcopyright{}`, `\url{...}` (biblatex always loads `url.sty`), `\emph{}`. Not allowed: `\href`, `\enquote` (they need `hyperref`/`csquotes`).
 - `annotation`: never printed, **provided `annotation=false` is loaded** (see the preamble). It is reserved for the file's own bookkeeping: a source credit, or a link to related material such as a course or companion page.
 - Keep URLs that only document sourcing in `annotation`, not `note`; a `note` takes a URL only when a reader would find it meaningful (a paywall, a free copy). Because annotations are not printed, a bare URL there is harmless, but writing it `\url{...}` keeps it correct and wrapping if the option is ever turned off. `\href` and `\enquote` stay forbidden in both fields.
-- Bare text in a `note` or `annotation` is not protected, so its special characters must be escaped: `\_`, `\%`, `\#`, `\&`. Inside `\url{...}` only `%` and `#` still need the backslash.
+- Bare text in a `note` or `annotation` is not protected, so its special characters must be escaped: `\_`, `\%`, `\#`, `\&`. Inside `\url{...}` only `%` and `#` still need the backslash, and with `hyperref` loaded it then prints as a plain `%` with a correct link; without `hyperref` a stray backslash shows. An unescaped `%` ends the field early and breaks the file.
 - A comment line above the entry is still the place for a pasted citation string (Wikipedia's "Cite this page" line, an older APA line) and for `TODO` notes. A comment is text, not data, so it does not replace an annotation.
 
 ## Formatting
@@ -176,7 +177,7 @@ Every entry uses the same layout:
 
 - Entry count; braces balanced **outside comments** (count them there, so a stray brace in a comment cannot hide a real imbalance); stray text outside any entry; duplicate keys within the file and against `maibib.bib`.
 - `biber --tool dcpbib.bib` with no warnings. A crash with exit code 25 and an empty `.blg` points to a corrupted biber cache, not the file: `rm -Rf "$(biber --cache)"`.
-- Chronology (revision/publication date ≤ `urldate`); every `wiki:` entry versus its comment (a hyphen and an en dash count alike); ASCII only; every field line indented 2 spaces with its `=` at column 15; every `note` that translates a title starts with `Translation: `; no line ends in whitespace.
+- Chronology (revision/publication date ≤ `urldate`); every `wiki:` entry versus its comment (a hyphen and an en dash count alike, as do an accented letter and its base letter); ASCII only; every field line indented 2 spaces with its `=` at column 15; every `note` that translates a title starts with `Translation: `; no line ends in whitespace.
 - `6.S952` sessions: dividers numbered consecutively from `01` and all in the same shape; no `6.S952` entry before the first divider; the whole section ascending by `urldate`; only the newest session empty.
 - A test render of each changed entry.
 
